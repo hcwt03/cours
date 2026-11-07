@@ -119,4 +119,10 @@
 		\end{enumerate}
 \end{enumerate}
 \subsection*{Exercice 2}
+\begin{enumerate}
+\item Notons que, par définition de l'infimum, pour tout $x\in \R$, $d_A(x)=\max (\{ t\in \R:\forall y\in A, t\leq ||y-x||\} )=\max (\Omega_A)$. Or, comme $||\cdot||$ est positive sur $\R^n$, on a $0\in \Omega_A$ et, donc, $0\leq \max (\Omega_A)=d_A(x)$.
+\item Par définition de $d_A$, on a $d_A(x)-||x-y||\leq 0$. Or $0\in \Omega_A$, donc $d_A-||x-y||\leq d_A(y)$ qui équivaut à $d_A(x)-d_A(y)\leq ||x-y||$. Réciproquement, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
+\item Soient $x\in \R^n$ et $\epsilon \geq 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon \geq 0$ et $x\in \R^n$ sont quelconques, ceci est vrai quels qu'ils soient. Donc $d_A$ est continue sur $\R^n$.
+\item 
+\end{enumerate}
 \end{document}
