@@ -120,8 +120,8 @@
 \end{enumerate}
 \subsection*{Exercice 2}
 \begin{enumerate}
-\item Notons que, par définition de l'infimum, pour tout $x\in \R$, $d_A(x)=\max (\{ t\in \R:\forall y\in A, t\leq ||y-x||\} )=\max (\Omega_A)$. Or, comme $||\cdot||$ est positive sur $\R^n$, on a $0\in \Omega_A$ et, donc, $0\leq \max (\Omega_A)=d_A(x)$.
-\item Par définition de $d_A$ et par inégalité triangulaire de $||\cdot||$ sur $\R^n$, pour tout $a \in A$, $d_A(x) \leq ||x-a|| \leq ||x-y||+||y-a||$. Donc $d_A(x)-||x-y|| \in \Omega _A$. D'où $d_A(x)-||x-y|| \leq d_A(y) \iff d_A(x)-d_A(y) \leq ||x-y||$. Réciproquement, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
+\item Notons que, par définition de l'infimum, pour tout $x\in \R^n$, $d_A(x)=\max (\{ t\in \R:\forall y\in A, t\leq ||y-x||\} )=\max (\Omega_A)$. Or, comme $||\cdot||$ est positive sur $\R^n$, on a $0\in \Omega_A$ et, donc, $0\leq \max (\Omega_A)=d_A(x)$.
+\item Par définition de $d_A$ et par inégalité triangulaire de $||\cdot||$ sur $\R^n$, pour tout $a \in A$, $d_A(x) \leq ||x-a|| \leq ||x-y||+||y-a||$. Donc $d_A(x)-||x-y|| \in \Omega _A$. D'où $d_A(x)-||x-y|| \leq d_A(y) \iff d_A(x)-d_A(y) \leq ||x-y||$. En échangeant les rôles de $x$ et $y$, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
 \item Soient $x\in \R^n$ et $\epsilon > 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon > 0$ et $x\in \R^n$ sont quelconques, ceci est vrai quels qu'ils soient. Donc $d_A$ est continue sur $\R^n$.
 \item Par inégalité triangulaire de $||\cdot||$ sur $\R^n$ et par définition de $d_A$ et $d_B$, pour tout $(a,b) \in A\times B$, on a $|\| a-x\|-\| b-x\| | \leq \| a-b\|$. Ceci équivaut à\\
 	\[
