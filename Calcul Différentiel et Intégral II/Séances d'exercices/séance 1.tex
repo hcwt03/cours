@@ -121,8 +121,24 @@
 \subsection*{Exercice 2}
 \begin{enumerate}
 \item Notons que, par définition de l'infimum, pour tout $x\in \R$, $d_A(x)=\max (\{ t\in \R:\forall y\in A, t\leq ||y-x||\} )=\max (\Omega_A)$. Or, comme $||\cdot||$ est positive sur $\R^n$, on a $0\in \Omega_A$ et, donc, $0\leq \max (\Omega_A)=d_A(x)$.
-\item Par définition de $d_A$, on a $d_A(x)-||x-y||\leq 0$. Or $0\in \Omega_A$, donc $d_A-||x-y||\leq d_A(y)$ qui équivaut à $d_A(x)-d_A(y)\leq ||x-y||$. Réciproquement, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
-\item Soient $x\in \R^n$ et $\epsilon \geq 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon \geq 0$ et $x\in \R^n$ sont quelconques, ceci est vrai quels qu'ils soient. Donc $d_A$ est continue sur $\R^n$.
-\item 
+\item Par définition de $d_A$ et par inégalité triangulaire de $||\cdot||$ sur $\R^n$, pour tout $a \in A$, $d_A(x) \leq ||x-a|| \leq ||x-y||+||y-a||$. Donc $d_A(x)-||x-y|| \in \Omega _A$. D'où $d_A(x)-||x-y|| \leq d_A(y) \iff d_A(x)-d_A(y) \leq ||x-y||$. Réciproquement, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
+\item Soient $x\in \R^n$ et $\epsilon > 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon > 0$ et $x\in \R^n$ sont quelconques, ceci est vrai quels qu'ils soient. Donc $d_A$ est continue sur $\R^n$.
+\item Par inégalité triangulaire de $||\cdot||$ sur $\R^n$ et par définition de $d_A$ et $d_B$, pour tout $(a,b) \in A\times B$, on a $|\| a-x\|-\| b-x\| | \leq \| a-b\|$. Ceci équivaut à\\
+	\[
+		\begin{cases}
+			\| a-x\| -\| b-x\| \leq \| a-b\|  \\
+				\| b-x\| - \| a-x\| \leq \| a-b\|
+		\end{cases}
+	\]
+	Raisonons sur la première inégalité : celle ci implique 
+	\begin{align*}
+	d_A(x)-\| b-x\| \leq \| a-b\| & \implies d_A(x)-\| b-x\| \leq d_A(b) \leq \sup_{b\in B} d_A(b) \\
+								& \iff d_A(x)-\sup_{b\in B} d_A(b) \leq \| b-x\| \\
+								& \implies d_A(x)-\sup_{b\in B} d_A(b) \leq d_B(x) \\
+								& \iff d_A(x)-d_B(x) \leq \sup_{b\in B} d_A(b) \leq \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)
+	\end{align*}
+	De même, la seconde inégalité implique $d_B(x)-d_A(x) \leq \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.\\
+	Il vient donc que $|d_A(x)-d_B(x)| \leq \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.\\
+	Pour la suite, on pourra supposer que $\max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right) =\sup_{b\in B}d_A(b)$. Par l'absurde, supposons qu'il existe $\alpha < \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$ tel que, pour tout $x\in \R^n$, $\alpha \geq |d_A(x)-d_B(x)|$. Or, par définition du supremum, pour tout $x\in B$, on a $|d_A(x)-d_B(x)| = d_A(x) \leq \sup_{x\in B} d_A(x) = \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)\leq \alpha$. En faisant le même raisonnement pour $\sup_{a\in A}d_B(a)$, il en vient que $\rho(A,B) = \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.
 \end{enumerate}
 \end{document}
