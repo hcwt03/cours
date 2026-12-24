@@ -10,6 +10,7 @@
 \usepackage{array}
 
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
 
 \addtokomafont{disposition}{\rmfamily}
 
@@ -122,7 +123,7 @@
 \begin{enumerate}
 \item Notons que, par définition de l'infimum, pour tout $x\in \R^n$, $d_A(x)=\max (\{ t\in \R:\forall y\in A, t\leq ||y-x||\} )=\max (\Omega_A)$. Or, comme $||\cdot||$ est positive sur $\R^n$, on a $0\in \Omega_A$ et, donc, $0\leq \max (\Omega_A)=d_A(x)$.
 \item Par définition de $d_A$ et par inégalité triangulaire de $||\cdot||$ sur $\R^n$, pour tout $a \in A$, $d_A(x) \leq ||x-a|| \leq ||x-y||+||y-a||$. Donc $d_A(x)-||x-y|| \in \Omega _A$. D'où $d_A(x)-||x-y|| \leq d_A(y) \iff d_A(x)-d_A(y) \leq ||x-y||$. En échangeant les rôles de $x$ et $y$, on trouve $d_A(y)-d_A(x)\leq ||x-y||$. Donc $|d_A(x)-d_A(y)|\leq ||x-y||$.
-\item Soient $x\in \R^n$ et $\epsilon > 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon > 0$ et $x\in \R^n$ sont quelconques, ceci est vrai quels qu'ils soient. Donc $d_A$ est continue sur $\R^n$.
+\item Soient $x\in \R^n$ et $\epsilon > 0$. Par le résultat précédent, on a, pour tout $a\in \R^n$ tel que $||x-a||\leq \epsilon$, $|d_A(x)-d_A(a)|\leq ||x-a||\leq \epsilon$. Comme $\epsilon > 0$ est quelconque, ceci est vrai quel qu'il soit. Donc $d_A$ est continue en $x$. Comme $x\in \R^n$ est quelconque, $d_A$ est continue sur $\R^n$.
 \item Par inégalité triangulaire de $||\cdot||$ sur $\R^n$ et par définition de $d_A$ et $d_B$, pour tout $(a,b) \in A\times B$, on a $|\| a-x\|-\| b-x\| | \leq \| a-b\|$. Ceci équivaut à\\
 	\[
 		\begin{cases}
@@ -140,5 +141,60 @@
 	De même, la seconde inégalité implique $d_B(x)-d_A(x) \leq \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.\\
 	Il vient donc que $|d_A(x)-d_B(x)| \leq \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.\\
 	Pour la suite, on pourra supposer que $\max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right) =\sup_{b\in B}d_A(b)$. Par l'absurde, supposons qu'il existe $\alpha < \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$ tel que, pour tout $x\in \R^n$, $\alpha \geq |d_A(x)-d_B(x)|$. Or, par définition du supremum, pour tout $x\in B$, on a $|d_A(x)-d_B(x)| = d_A(x) \leq \sup_{x\in B} d_A(x) = \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)\leq \alpha$. En faisant le même raisonnement pour $\sup_{a\in A}d_B(a)$, il en vient que $\rho(A,B) = \max \left(\sup_{b\in B}d_A(b),\sup_{a\in A}d_B(a)\right)$.
+\end{enumerate}
+\subsection*{Exercice 3}
+Avant de commencer, on remarque que l'on peut munir $E\times E$ des lois de composition interne:
+\[
++:
+\left(
+\begin{array}{ccc}
+(E\times E)\times (E\times E) & \longrightarrow & E\times E \\
+((e_1, f_1), (e_2, f_2)) & \longmapsto & (e_1 + e_2, f_1 + f_2) \\
+\end{array}
+\right)
+\]
+et 
+\[
+. :
+\left(
+\begin{array}{ccc}
+\R \times (E\times E) & \to & E\times E \\
+(\alpha, (e, f)) & \mapsto & (\alpha e, \alpha f) \\
+\end{array}
+\right)
+\]\\
+Il est aisé de vérifier que $(E\times E, +, .)$ est un $\R$-espace vectoriel.
+On peut alors définir la distance $d$ induite par $N$ sur $E\times E$.
+\begin{enumerate}
+\item Soient $(a,b)\in E\times E$ et $\epsilon>0$. Par inégalité triangulaire, on a, pour tout $(x,y)$ tel que $d((a,b),(x,y))=\max(\|a-x\|,\|b-y\|)<\frac{\epsilon}{2}$, $|\varphi(a,b)-\varphi(x,y)|=|\|b-a\|-\|y-x\||\leq \|(x-a)+(b-y)\|\leq \|a-x\|+\|b-y\|\leq 2\max(\|a-x\|,\|b-y\|)<2\frac{\epsilon}{2}=\epsilon$. Comme $\epsilon >0$ est quelconque, $\varphi$ est continue en $(a,b)$. Comme $(a,b)\in E\times E$ est quelconque, il vient que $\varphi$ est continue sur $E\times E$.
+\item Soient 
+	\[
+	\pi_1:
+	\left(
+	\begin{array}{ccc}
+		E\times E & \longrightarrow & E \\
+		(e, f) & \longmapsto & e \\
+	\end{array}
+	\right)
+	\]
+	et
+	\[
+	\pi_2:
+	\left(
+	\begin{array}{ccc}
+		E\times E & \longrightarrow & E \\
+		(e, f) & \longmapsto & f \\
+	\end{array}
+	\right)
+	\].
+	On peut alors définir $N$ comme, pour tout $x\in E\times E$, $N(x)=\max(\|\pi_1(x)\|,\|\pi_2(x)\|)$.\\
+	Soit $((x,y)_n)_{n\in \N}$ une suite de $K\times K$. En remarquant $\pi_1(K\times K)=\pi_2(K\times K)=K$, il vient que $(\pi_1((x,y)_n))_{n\in \N}=(x_n)_{n\in \N}$ et $(\pi_2((x,y)_n))_{n\in \N}=(y_n)_{n\in \N}$ sont des suites de $K$. Par compacité séquentielle, il existe $\phi _1:\N\to \N$ strictment croissante telle que $(x_{\phi_1(n)})_{n\in \N}$ converge vers $x\in K$. Comme $(y_{\phi_1(n)})_{n\in \N}$ est une suite de $K$, de nouveau par compacité séquentielle, il existe $\phi _2:\N\to \N$ strictment croissante telle que $(y_{\phi_1 \circ \phi_2(n)})_{n\in \N}$ converge vers $y\in K$.\\
+	Soit $\epsilon > 0$. Il existe donc $(N_1,N_2)\in N^2$ tel que, pour tout $n\geq N_1$, $\|x_{\phi_1(n)}-x\|<\epsilon \implies \|x_{\phi_1 \circ \phi_2(n)}-x\|<\epsilon$ et, pour tout $n\geq N_2$, $\|y_{\phi_1 \circ \phi_2(n)}-y\|<\epsilon$. En prenant $N=\max(N_1,N_2)$, on a, pour tout $n\geq N$, $d(((x,y)_{\phi_1 \circ \phi_2(n)}),(x,y))=N(x_n-x,y_n-y)=\max(\|x_n-x\|,\|y_n-y\|)<\epsilon$. Comme $\epsilon > 0$ est quelconque, la sous suite $((x,y)_{\phi_1 \circ \phi_2(n)})_{n\in \N}$ converge vers $(x,y)\in K\times K$.\\ Comme $((x,y)_n)_{n\in \N}$ est une suite quelconque de $K\times K$, il vient, par compacité séquentielle, que $K\times K$ est un compact de $E\times E$.
+\item Comme $\varphi$ est continue sur $E\times E$ et que $K\times K$ est un compact de $E\times E$, il vient que $\varphi(K\times K)$ est un compact de $\R ^+$ et est, par conséquent, borné et fermé. Par suite, $\sup (\varphi (K\times K)) = \sup _{(x,y)\in K\times K}\|x-y\|\in \varphi (K\times K)$. En particulier, il existe $(a,b)\in K\times K$ tel que $\|a-b\|=\sup _{(x,y)\in K\times K}\|x-y\|$.
+\end{enumerate}
+\subsection*{Exercice 4}
+\begin{enumerate}
+	\item
+	\item 
 \end{enumerate}
 \end{document}
